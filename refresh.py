@@ -24,5 +24,5 @@ except Exception as e:sys.exit('Fetch failed; old JSON retained: '+str(e))
 p=Parser();p.feed(raw);unique={r['source_url']:r for r in p.rows};rows=list(unique.values())
 # Never overwrite the previous good file with an empty or unusually small extraction.
 if len(rows)<100:sys.exit(f'Only {len(rows)} valid stores; old JSON retained')
-path=pathlib.Path('jeancoutu-stores.json');tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');tmp.replace(path)
+path=pathlib.Path('jeancoutu-businesses.json');tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');tmp.replace(path)
 print('Saved',len(rows),'stores')
